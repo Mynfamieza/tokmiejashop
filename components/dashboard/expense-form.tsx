@@ -66,7 +66,7 @@ export function ExpenseForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-panel border border-cocoa-900/10 bg-white p-5 sm:p-6"
+      className="rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card sm:p-7"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
@@ -88,7 +88,9 @@ export function ExpenseForm() {
             }
             placeholder="0.00"
           />
-          <FieldError id="expense-amount-error">{fieldErrors.amount}</FieldError>
+          <FieldError id="expense-amount-error">
+            {fieldErrors.amount}
+          </FieldError>
         </div>
 
         <div className="flex flex-col gap-2">
@@ -126,7 +128,7 @@ export function ExpenseForm() {
             aria-describedby={
               fieldErrors.category ? "expense-category-error" : undefined
             }
-            className="h-12 w-full rounded-xl border border-cocoa-900/15 bg-white px-4 text-base text-cocoa-900 shadow-sm transition focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/10 disabled:opacity-60"
+            className="h-12 w-full rounded-2xl border border-cocoa-900/12 bg-white px-4 text-base text-cocoa-900 shadow-sm transition focus:border-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-700/10 disabled:opacity-60"
           >
             {EXPENSE_CATEGORIES.map((value) => (
               <option key={value} value={value}>
@@ -164,7 +166,7 @@ export function ExpenseForm() {
       {message ? (
         <p
           role="alert"
-          className="mt-5 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
+          className="mt-5 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
         >
           {message}
         </p>

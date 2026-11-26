@@ -13,16 +13,16 @@ export function OrderDetail({ order }: { order: OrderWithItems }) {
       <div>
         <Link
           href="/dashboard/orders"
-          className="text-sm font-medium text-brand-700 transition-colors hover:text-brand-800"
+          className="inline-flex items-center rounded-full bg-white px-4 py-2 text-xs font-semibold text-brand-700 shadow-soft ring-1 ring-inset ring-cocoa-900/8 transition hover:bg-peach-50"
         >
           ← Back to orders
         </Link>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-panel border border-cocoa-900/10 bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <div className="flex flex-col gap-3 rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-display text-xl font-semibold text-cocoa-900">
+            <h1 className="font-display text-2xl font-bold text-brand-700">
               {order.order_number}
             </h1>
             <OrderStatusBadge status={order.status} />
@@ -46,8 +46,8 @@ export function OrderDetail({ order }: { order: OrderWithItems }) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="flex flex-col gap-6">
-          <section className="rounded-panel border border-cocoa-900/10 bg-white p-5 sm:p-6">
-            <h2 className="font-display text-lg font-semibold text-cocoa-900">
+          <section className="rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card">
+            <h2 className="font-display text-xl font-semibold text-cocoa-900">
               Customer
             </h2>
             <dl className="mt-4 flex flex-col gap-3 text-sm">
@@ -71,8 +71,8 @@ export function OrderDetail({ order }: { order: OrderWithItems }) {
             </dl>
           </section>
 
-          <section className="rounded-panel border border-cocoa-900/10 bg-white p-5 sm:p-6">
-            <h2 className="font-display text-lg font-semibold text-cocoa-900">
+          <section className="rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card">
+            <h2 className="font-display text-xl font-semibold text-cocoa-900">
               Payment
             </h2>
             <dl className="mt-4 flex flex-col gap-3 text-sm">
@@ -116,64 +116,64 @@ export function OrderDetail({ order }: { order: OrderWithItems }) {
           </section>
         </div>
 
-        <section className="rounded-panel border border-cocoa-900/10 bg-white p-5 sm:p-6">
-          <h2 className="font-display text-lg font-semibold text-cocoa-900">
+        <section className="rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card">
+          <h2 className="font-display text-xl font-semibold text-cocoa-900">
             Totals
           </h2>
-          <dl className="mt-4 flex flex-col gap-2 text-sm">
+          <dl className="mt-4 flex flex-col gap-2.5 text-sm">
             <div className="flex items-center justify-between">
               <dt className="text-cocoa-500">Subtotal</dt>
-              <dd className="font-medium text-cocoa-900">
+              <dd className="font-semibold text-cocoa-900">
                 {formatPrice(order.subtotal)}
               </dd>
             </div>
             <div className="flex items-center justify-between">
               <dt className="text-cocoa-500">Delivery</dt>
-              <dd className="font-medium text-cocoa-900">
+              <dd className="font-semibold text-cocoa-900">
                 {order.delivery_fee === 0
                   ? "FREE"
                   : formatPrice(order.delivery_fee)}
               </dd>
             </div>
-            <div className="mt-2 flex items-center justify-between border-t border-cocoa-900/10 pt-2">
+            <div className="mt-2 flex items-center justify-between border-t border-cocoa-900/8 pt-3">
               <dt className="font-display text-base font-semibold text-cocoa-900">
                 Total
               </dt>
-              <dd className="font-display text-lg font-semibold text-brand-700">
+              <dd className="font-display text-2xl font-bold text-brand-700">
                 {formatPrice(order.total)}
               </dd>
             </div>
           </dl>
-          <p className="mt-3 text-xs leading-relaxed text-cocoa-400">
+          <p className="mt-4 rounded-2xl bg-peach-100/65 px-3.5 py-2.5 text-xs leading-relaxed text-cocoa-600">
             Standard delivery RM6 · FREE for orders of 5 or more jars.
           </p>
         </section>
       </div>
 
-      <section className="overflow-hidden rounded-panel border border-cocoa-900/10 bg-white">
-        <h2 className="border-b border-cocoa-900/10 px-5 py-4 font-display text-lg font-semibold text-cocoa-900 sm:px-6">
+      <section className="overflow-hidden rounded-[2rem] border border-cocoa-900/6 bg-white shadow-card">
+        <h2 className="border-b border-cocoa-900/8 px-6 py-4 font-display text-xl font-semibold text-cocoa-900">
           Items
         </h2>
-        <ul className="divide-y divide-cocoa-900/8">
+        <ul className="divide-y divide-cocoa-900/6">
           {order.order_items.length === 0 ? (
-            <li className="px-5 py-6 text-sm text-cocoa-500 sm:px-6">
+            <li className="px-6 py-6 text-sm text-cocoa-500">
               No items recorded for this order.
             </li>
           ) : (
             order.order_items.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6"
+                className="flex items-center justify-between gap-4 px-6 py-4"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-cocoa-900">
+                  <p className="text-sm font-semibold text-cocoa-900">
                     {item.product_name}
                   </p>
-                  <p className="mt-0.5 text-xs text-cocoa-400">
+                  <p className="mt-0.5 text-xs text-cocoa-500">
                     {item.quantity} × {formatPrice(item.unit_price)}
                   </p>
                 </div>
-                <span className="shrink-0 text-sm font-semibold text-cocoa-900">
+                <span className="shrink-0 text-sm font-bold text-cocoa-900">
                   {formatPrice(item.subtotal)}
                 </span>
               </li>
@@ -188,10 +188,12 @@ export function OrderDetail({ order }: { order: OrderWithItems }) {
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-cocoa-400">
+      <dt className="text-xs font-semibold uppercase tracking-wide text-cocoa-400">
         {label}
       </dt>
-      <dd className="mt-0.5 whitespace-pre-line text-cocoa-800">{value}</dd>
+      <dd className="mt-0.5 whitespace-pre-line font-medium text-cocoa-900">
+        {value}
+      </dd>
     </div>
   );
 }

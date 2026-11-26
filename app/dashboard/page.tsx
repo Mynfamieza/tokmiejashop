@@ -44,12 +44,13 @@ export default async function DashboardOverviewPage() {
         </div>
       </section>
 
-      <section className="grid gap-3 sm:grid-cols-2">
+      <section className="grid gap-3.5 sm:grid-cols-2">
         <StatCard label="Today's orders" value={stats.todayOrders} />
         <StatCard
           label="Today's sales"
           value={formatPrice(stats.todaySales)}
           hint="Excludes cancelled orders"
+          className="bg-peach-100/70"
         />
       </section>
 

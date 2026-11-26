@@ -35,16 +35,16 @@ export function ReviewOrder({
 }) {
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-panel border border-cocoa-900/10 bg-white p-5 sm:p-6">
+      <section className="rounded-[2rem] border border-cocoa-900/6 bg-white p-5 shadow-card sm:p-7">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="font-display text-lg font-semibold text-cocoa-900">
+          <h2 className="font-display text-xl font-semibold text-cocoa-900">
             Customer details
           </h2>
           <button
             type="button"
             onClick={onBack}
             disabled={submitting}
-            className="text-sm font-medium text-brand-700 transition-colors hover:text-brand-800 disabled:opacity-50"
+            className="rounded-full bg-peach-100 px-3.5 py-1.5 text-xs font-semibold text-brand-700 transition hover:bg-peach-200/80 disabled:opacity-50"
           >
             Back to edit
           </button>
@@ -71,8 +71,8 @@ export function ReviewOrder({
         </dl>
       </section>
 
-      <section className="rounded-panel border border-cocoa-900/10 bg-white p-5 sm:p-6">
-        <h2 className="font-display text-lg font-semibold text-cocoa-900">
+      <section className="rounded-[2rem] border border-cocoa-900/6 bg-white p-5 shadow-card sm:p-7">
+        <h2 className="font-display text-xl font-semibold text-cocoa-900">
           Delivery &amp; payment
         </h2>
         <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
@@ -108,7 +108,7 @@ export function ReviewOrder({
       {error ? (
         <p
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
+          className="flex items-start gap-2 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3.5 text-sm font-medium text-brand-800"
         >
           <AlertIcon className="mt-0.5 h-4 w-4 shrink-0" />
           {error}
@@ -126,12 +126,8 @@ export function ReviewOrder({
           {submitting ? (
             <>
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-              {paymentMethod === "cod"
-                ? "Placing order..."
-                : "Placing order..."}
+              Placing order...
             </>
-          ) : paymentMethod === "cod" ? (
-            "Confirm Order"
           ) : (
             "Confirm Order"
           )}
@@ -162,10 +158,12 @@ function DetailRow({
 }) {
   return (
     <div className={cn(className)}>
-      <dt className="text-xs font-medium uppercase tracking-wide text-cocoa-400">
+      <dt className="text-xs font-semibold uppercase tracking-wide text-cocoa-400">
         {label}
       </dt>
-      <dd className="mt-0.5 whitespace-pre-line text-cocoa-800">{value}</dd>
+      <dd className="mt-1 whitespace-pre-line font-medium text-cocoa-900">
+        {value}
+      </dd>
     </div>
   );
 }

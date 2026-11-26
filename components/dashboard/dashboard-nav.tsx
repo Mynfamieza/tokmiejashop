@@ -17,7 +17,7 @@ export function DashboardNav() {
 
   return (
     <nav
-      className="flex flex-wrap gap-1"
+      className="inline-flex max-w-full flex-wrap gap-1 rounded-full border border-cocoa-900/8 bg-white/90 p-1 shadow-soft"
       aria-label="Navigasi papan pemuka"
     >
       {NAV_ITEMS.map((item) => {
@@ -32,10 +32,10 @@ export function DashboardNav() {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+              "rounded-full px-4 py-1.5 text-sm font-semibold transition-all",
               active
-                ? "bg-brand-700 text-cream-50"
-                : "text-cocoa-600 hover:bg-cocoa-900/5 hover:text-cocoa-900",
+                ? "bg-brand-700 text-cream-50 shadow-button"
+                : "text-cocoa-600 hover:bg-peach-100/80 hover:text-brand-700",
             )}
           >
             {item.label}

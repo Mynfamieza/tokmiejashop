@@ -38,8 +38,8 @@ export function StatusControl({
   }
 
   return (
-    <section className="rounded-panel border border-cocoa-900/10 bg-white p-5 sm:p-6">
-      <h2 className="font-display text-lg font-semibold text-cocoa-900">
+    <section className="rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card">
+      <h2 className="font-display text-xl font-semibold text-cocoa-900">
         Update status
       </h2>
 
@@ -55,7 +55,7 @@ export function StatusControl({
             setFeedback(null);
           }}
           disabled={pending}
-          className="h-11 rounded-xl border border-cocoa-900/15 bg-white px-3 text-sm text-cocoa-900 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/10 disabled:opacity-60"
+          className="h-11 rounded-2xl border border-cocoa-900/12 bg-white px-4 text-sm font-medium text-cocoa-900 shadow-sm focus:border-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-700/10 disabled:opacity-60"
         >
           {ORDER_STATUSES.map((status) => (
             <option key={status} value={status}>
@@ -77,7 +77,7 @@ export function StatusControl({
         <p
           role={feedback.kind === "error" ? "alert" : "status"}
           className={cn(
-            "mt-3 text-sm font-medium",
+            "mt-3 text-sm font-semibold",
             feedback.kind === "error" ? "text-brand-700" : "text-emerald-700",
           )}
         >
@@ -85,7 +85,7 @@ export function StatusControl({
         </p>
       ) : null}
 
-      <p className="mt-3 text-xs leading-relaxed text-cocoa-400">
+      <p className="mt-3 text-xs leading-relaxed text-cocoa-500">
         Normal flow: Pending → Confirmed → Preparing → Shipped → Completed.
         Cancelling is also available.
       </p>

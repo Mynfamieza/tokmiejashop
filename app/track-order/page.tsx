@@ -21,15 +21,15 @@ export default async function TrackOrderPage({
     <div className="flex min-h-full flex-col">
       <SiteHeader />
 
-      <main className="container-page flex-1 py-10 sm:py-14">
-        <header className="mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-700">
+      <main className="container-page flex-1 py-8 sm:py-12">
+        <header className="mx-auto flex max-w-xl flex-col items-center gap-2.5 text-center">
+          <p className="inline-flex rounded-full bg-mango-300 px-3.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-cocoa-900">
             Order tracking
           </p>
-          <h1 className="font-display text-2xl font-semibold text-cocoa-900 sm:text-3xl">
+          <h1 className="font-display text-3xl font-semibold text-cocoa-900 sm:text-4xl">
             Track your order
           </h1>
-          <p className="text-cocoa-500">
+          <p className="text-sm text-cocoa-600 sm:text-base">
             Enter your order number and the phone number you used at checkout.
           </p>
         </header>

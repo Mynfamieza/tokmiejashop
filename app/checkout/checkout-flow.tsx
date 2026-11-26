@@ -162,24 +162,33 @@ export function CheckoutFlow() {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+    <div className="grid gap-8 lg:grid-cols-[1.45fr_1fr] lg:items-start">
       <div className="flex flex-col gap-6">
         <StepIndicator step={step} />
 
         {step === "details" ? (
           <>
-            <CustomerForm
-              values={values}
-              errors={errors}
-              onChange={handleChange}
-              disabled={submitting}
-            />
-            <PaymentMethodSelect
-              value={paymentMethod}
-              onChange={setPaymentMethod}
-              codAvailable={codAvailable}
-              disabled={submitting}
-            />
+            <div className="rounded-[2rem] border border-cocoa-900/6 bg-white p-5 shadow-card sm:p-7">
+              <h2 className="mb-5 font-display text-xl font-semibold text-cocoa-900">
+                Delivery details
+              </h2>
+              <CustomerForm
+                values={values}
+                errors={errors}
+                onChange={handleChange}
+                disabled={submitting}
+              />
+            </div>
+
+            <div className="rounded-[2rem] border border-cocoa-900/6 bg-white p-5 shadow-card sm:p-7">
+              <PaymentMethodSelect
+                value={paymentMethod}
+                onChange={setPaymentMethod}
+                codAvailable={codAvailable}
+                disabled={submitting}
+              />
+            </div>
+
             <div className="flex flex-col gap-3 sm:flex-row-reverse">
               <Button
                 type="button"
@@ -235,26 +244,28 @@ function StepIndicator({ step }: { step: Step }) {
   ];
 
   return (
-    <ol className="flex items-center gap-3 text-sm">
+    <ol className="inline-flex w-fit items-center gap-2 rounded-full border border-cocoa-900/8 bg-white p-1.5 text-sm shadow-soft">
       {steps.map((item, index) => {
         const active = step === item.id;
         return (
-          <li key={item.id} className="flex items-center gap-3">
+          <li key={item.id} className="flex items-center gap-2">
             {index > 0 ? (
-              <span aria-hidden className="h-px w-6 bg-cocoa-900/15" />
+              <span aria-hidden className="h-px w-5 bg-cocoa-900/12" />
             ) : null}
             <span
               className={cn(
-                "flex items-center gap-2",
-                active ? "font-medium text-cocoa-900" : "text-cocoa-400",
+                "flex items-center gap-2 rounded-full px-3 py-1 transition",
+                active
+                  ? "bg-peach-100 font-semibold text-brand-700"
+                  : "text-cocoa-500",
               )}
             >
               <span
                 className={cn(
-                  "grid h-6 w-6 place-items-center rounded-full text-xs font-semibold",
+                  "grid h-5 w-5 place-items-center rounded-full text-xs font-bold",
                   active
                     ? "bg-brand-700 text-cream-50"
-                    : "bg-cream-200 text-cocoa-500",
+                    : "bg-cream-200 text-cocoa-600",
                 )}
               >
                 {index + 1}
@@ -270,17 +281,17 @@ function StepIndicator({ step }: { step: Step }) {
 
 function CheckoutSkeleton() {
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-start">
-      <div className="flex flex-col gap-5">
-        <div className="h-6 w-40 animate-pulse rounded bg-cream-100" />
+    <div className="grid gap-8 lg:grid-cols-[1.45fr_1fr] lg:items-start">
+      <div className="flex flex-col gap-5 rounded-[2rem] border border-cocoa-900/6 bg-white p-6">
+        <div className="h-7 w-40 animate-pulse rounded-full bg-peach-100" />
         {[0, 1, 2, 3].map((index) => (
           <div key={index} className="flex flex-col gap-2">
-            <div className="h-4 w-28 animate-pulse rounded bg-cream-100" />
-            <div className="h-12 w-full animate-pulse rounded-xl bg-cream-100" />
+            <div className="h-4 w-28 animate-pulse rounded bg-peach-100" />
+            <div className="h-12 w-full animate-pulse rounded-2xl bg-peach-100" />
           </div>
         ))}
       </div>
-      <div className="h-72 animate-pulse rounded-panel bg-cream-100" />
+      <div className="h-72 animate-pulse rounded-[2rem] bg-peach-100" />
     </div>
   );
 }

@@ -32,10 +32,10 @@ function FilterChip({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+        "rounded-full border px-4 py-1.5 text-xs font-semibold transition-all sm:text-sm",
         active
-          ? "border-brand-700 bg-brand-700 text-cream-50"
-          : "border-cocoa-900/12 bg-white text-cocoa-700 hover:border-cocoa-900/25",
+          ? "border-brand-700 bg-brand-700 text-cream-50 shadow-button"
+          : "border-cocoa-900/10 bg-white text-cocoa-700 shadow-soft hover:border-brand-700/25 hover:bg-peach-50 hover:text-brand-700",
       )}
     >
       {label}

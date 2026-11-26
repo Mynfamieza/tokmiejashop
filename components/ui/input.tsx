@@ -6,7 +6,7 @@ import type {
 import { cn } from "@/lib/utils";
 
 export const inputClassName =
-  "h-12 w-full rounded-xl border border-cocoa-900/15 bg-white px-4 text-base text-cocoa-900 placeholder:text-cocoa-400 shadow-sm transition focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/10 disabled:opacity-60";
+  "h-12 w-full rounded-2xl border border-cocoa-900/12 bg-white px-4 text-base text-cocoa-900 placeholder:text-cocoa-400 shadow-[0_1px_2px_rgba(35,26,24,0.03)] transition focus:border-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-700/10 disabled:opacity-60";
 
 export function Input({
   className,
@@ -21,7 +21,7 @@ export function Textarea({
 }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <textarea
-      className={cn(inputClassName, "h-auto min-h-28 py-3", className)}
+      className={cn(inputClassName, "h-auto min-h-28 py-3.5", className)}
       {...props}
     />
   );

@@ -56,6 +56,7 @@ export function TrackOrderForm({
         <Button
           type="button"
           variant="outline"
+          size="lg"
           onClick={() => {
             setOrder(null);
             setMessage(null);
@@ -71,7 +72,7 @@ export function TrackOrderForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-5 rounded-panel border border-cocoa-900/10 bg-white p-5 sm:p-6"
+      className="flex flex-col gap-5 rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card sm:p-8"
     >
       <div className="flex flex-col gap-2">
         <Label htmlFor="track-order-number">
@@ -120,7 +121,7 @@ export function TrackOrderForm({
       {message ? (
         <p
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
+          className="flex items-start gap-2 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
         >
           <AlertIcon className="mt-0.5 h-4 w-4 shrink-0" />
           {message}
@@ -131,7 +132,7 @@ export function TrackOrderForm({
         {submitting ? "Checking..." : "Track order"}
       </Button>
 
-      <p className="text-xs text-cocoa-500">
+      <p className="text-center text-xs text-cocoa-500">
         Use the order number and phone number from your order confirmation.
       </p>
     </form>

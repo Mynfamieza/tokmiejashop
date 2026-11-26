@@ -36,12 +36,14 @@ export function QuickAddButton({
           : `${product.name} tiada stok`
       }
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-full border font-medium transition",
+        "inline-flex items-center justify-center gap-1.5 rounded-full font-semibold transition-all duration-200 active:scale-[0.95]",
         added
-          ? "border-brand-700 bg-brand-700 text-cream-50"
-          : "border-cocoa-900/15 text-cocoa-700 hover:border-brand-700/40 hover:text-brand-700",
+          ? "bg-emerald-700 text-white shadow-soft"
+          : inStock
+            ? "bg-brand-700 text-cream-50 shadow-button hover:bg-brand-800"
+            : "border border-cocoa-900/12 bg-cream-50 text-cocoa-400",
         "disabled:cursor-not-allowed disabled:opacity-60",
-        large ? "h-11 px-5 text-sm" : "h-9 px-3 text-xs",
+        large ? "h-11 px-5 text-sm" : "h-9 px-3.5 text-xs",
       )}
     >
       {added ? (

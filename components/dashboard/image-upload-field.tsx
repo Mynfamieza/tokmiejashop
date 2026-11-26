@@ -72,8 +72,8 @@ export function ImageUploadField({
     <div className="flex flex-col gap-2">
       <span className="text-sm font-semibold text-cocoa-800">{label}</span>
 
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-cocoa-900/20 bg-cream-50 p-4">
-        <div className="relative aspect-square w-full max-w-[14rem] overflow-hidden rounded-xl border border-cocoa-900/10 bg-cream-100">
+      <div className="flex h-full flex-col items-center gap-3 rounded-[1.5rem] border border-dashed border-cocoa-900/18 bg-peach-100/45 p-4">
+        <div className="relative aspect-square w-full max-w-[13rem] overflow-hidden rounded-2xl border-2 border-white bg-peach-100 shadow-soft">
           {shownUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -82,9 +82,9 @@ export function ImageUploadField({
               className="h-full w-full object-cover"
             />
           ) : (
-            <span className="flex h-full w-full flex-col items-center justify-center gap-2 text-cocoa-300">
+            <span className="flex h-full w-full flex-col items-center justify-center gap-2 text-brand-700/45">
               <BowlIcon className="h-9 w-9" strokeWidth={1.3} />
-              <span className="text-[0.65rem] font-medium uppercase tracking-[0.16em]">
+              <span className="text-[0.65rem] font-semibold uppercase tracking-[0.16em]">
                 No image yet
               </span>
             </span>
@@ -92,7 +92,7 @@ export function ImageUploadField({
         </div>
 
         {fileName ? (
-          <p className="max-w-full truncate text-xs text-cocoa-400">
+          <p className="max-w-full truncate text-xs text-cocoa-500">
             {fileName}
           </p>
         ) : null}
@@ -102,23 +102,25 @@ export function ImageUploadField({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={disabled}
-            className="rounded-full border border-cocoa-900/15 bg-white px-4 py-2 text-sm font-medium text-cocoa-700 transition hover:border-brand-700/40 hover:text-brand-700 disabled:opacity-60"
+            className="rounded-full border border-cocoa-900/12 bg-white px-4 py-2 text-xs font-semibold text-cocoa-800 shadow-soft transition hover:border-brand-700/35 hover:text-brand-700 disabled:opacity-60"
           >
-            {shownUrl ? "Change image" : "Upload product image"}
+            {shownUrl ? "Change image" : "Upload image"}
           </button>
           {shownUrl ? (
             <button
               type="button"
               onClick={handleRemove}
               disabled={disabled}
-              className="rounded-full px-4 py-2 text-sm font-medium text-cocoa-500 transition hover:text-brand-700 disabled:opacity-60"
+              className="rounded-full px-3 py-2 text-xs font-semibold text-cocoa-500 transition hover:bg-brand-50 hover:text-brand-700 disabled:opacity-60"
             >
-              Remove image
+              Remove
             </button>
           ) : null}
         </div>
 
-        <p className="text-xs text-cocoa-400">JPG, PNG or WebP · Max 5 MB</p>
+        <p className="text-[0.6875rem] text-cocoa-500">
+          JPG, PNG or WebP · Max 5 MB
+        </p>
 
         {error ? (
           <p role="alert" className="text-xs font-medium text-brand-700">

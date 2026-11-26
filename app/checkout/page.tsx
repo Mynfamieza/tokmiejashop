@@ -13,15 +13,15 @@ export default function CheckoutPage() {
     <div className="flex min-h-full flex-col">
       <SiteHeader />
 
-      <main className="container-page flex-1 py-8 sm:py-12">
-        <header className="mb-8 flex flex-col gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-700">
+      <main className="container-page flex-1 py-6 sm:py-10">
+        <header className="mb-7 rounded-[2rem] border border-cocoa-900/6 bg-peach-100/80 px-6 py-6 shadow-soft sm:px-8 sm:py-7">
+          <p className="inline-flex rounded-full bg-mango-300 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-cocoa-900">
             Checkout
           </p>
-          <h1 className="font-display text-2xl font-semibold text-cocoa-900 sm:text-3xl">
-            Checkout
+          <h1 className="mt-2.5 font-display text-2xl font-semibold text-cocoa-900 sm:text-3xl">
+            Complete your order
           </h1>
-          <p className="max-w-xl text-cocoa-500">
+          <p className="mt-1 max-w-xl text-sm text-cocoa-600">
             Enter your delivery details, review your order, then confirm.
           </p>
         </header>
