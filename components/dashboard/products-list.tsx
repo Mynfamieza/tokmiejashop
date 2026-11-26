@@ -7,7 +7,7 @@ import type { Category, Product } from "@/lib/types";
 import { categoryLabel, cn, formatPrice } from "@/lib/utils";
 
 const EDIT_LINK_CLASS =
-  "rounded-full border border-cocoa-900/15 px-3 py-1.5 text-xs font-medium text-cocoa-700 transition hover:border-brand-700/40 hover:text-brand-700";
+  "rounded-full border border-cocoa-900/12 bg-white px-3.5 py-1.5 text-xs font-semibold text-cocoa-700 shadow-soft transition hover:border-brand-700/35 hover:bg-peach-50 hover:text-brand-700";
 
 export function ProductsList({
   products,
@@ -18,8 +18,8 @@ export function ProductsList({
 }) {
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-panel border border-cocoa-900/10 bg-white px-6 py-14 text-center">
-        <p className="font-display text-lg font-semibold text-cocoa-900">
+      <div className="flex flex-col items-center gap-3 rounded-[2rem] border border-dashed border-cocoa-900/12 bg-white px-6 py-14 text-center shadow-soft">
+        <p className="font-display text-xl font-semibold text-cocoa-900">
           No products yet
         </p>
         <p className="text-sm text-cocoa-500">
@@ -27,7 +27,7 @@ export function ProductsList({
         </p>
         <Link
           href="/dashboard/products/new"
-          className="rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-cream-50 transition hover:bg-brand-800"
+          className="rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-button transition hover:bg-brand-800"
         >
           Add product
         </Link>
@@ -38,43 +38,48 @@ export function ProductsList({
   return (
     <>
       {/* Desktop */}
-      <div className="hidden overflow-hidden rounded-panel border border-cocoa-900/10 bg-white md:block">
+      <div className="hidden overflow-hidden rounded-[2rem] border border-cocoa-900/6 bg-white shadow-card md:block">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-cocoa-900/10 text-xs uppercase tracking-wide text-cocoa-400">
+          <thead className="border-b border-cocoa-900/8 bg-peach-100/50 text-xs uppercase tracking-wider text-cocoa-500">
             <tr>
-              <th className="px-4 py-3 font-medium">Product</th>
-              <th className="px-4 py-3 font-medium">Category</th>
-              <th className="px-4 py-3 font-medium">Price</th>
-              <th className="px-4 py-3 font-medium">Stock</th>
-              <th className="px-4 py-3 font-medium">Status</th>
-              <th className="px-4 py-3 text-right font-medium">Actions</th>
+              <th className="px-5 py-3.5 font-semibold">Product</th>
+              <th className="px-5 py-3.5 font-semibold">Category</th>
+              <th className="px-5 py-3.5 font-semibold">Price</th>
+              <th className="px-5 py-3.5 font-semibold">Stock</th>
+              <th className="px-5 py-3.5 font-semibold">Status</th>
+              <th className="px-5 py-3.5 text-right font-semibold">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-cocoa-900/8">
+          <tbody className="divide-y divide-cocoa-900/6">
             {products.map((product) => (
-              <tr key={product.id}>
-                <td className="px-4 py-3">
+              <tr
+                key={product.id}
+                className="transition-colors hover:bg-peach-50/55"
+              >
+                <td className="px-5 py-3.5">
                   <div className="flex items-center gap-3">
                     <ProductThumb product={product} />
                     <div className="min-w-0">
-                      <p className="font-medium text-cocoa-900">{product.name}</p>
-                      <p className="text-xs text-cocoa-400">/{product.slug}</p>
+                      <p className="font-semibold text-cocoa-900">
+                        {product.name}
+                      </p>
+                      <p className="text-xs text-cocoa-500">/{product.slug}</p>
                     </div>
                   </div>
                 </td>
-                <td className="px-4 py-3 text-cocoa-600">
+                <td className="px-5 py-3.5 text-cocoa-600">
                   {categoryLabel(product.category, categories)}
                 </td>
-                <td className="px-4 py-3 font-medium text-cocoa-900">
+                <td className="px-5 py-3.5 font-display font-bold text-brand-700">
                   {formatPrice(product.price)}
                 </td>
-                <td className="px-4 py-3 text-cocoa-600">
+                <td className="px-5 py-3.5 font-medium text-cocoa-700">
                   {product.stock_quantity}
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-5 py-3.5">
                   <StatusBadges product={product} />
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-5 py-3.5">
                   <div className="flex items-center justify-end gap-2">
                     <Link
                       href={`/dashboard/products/${product.id}/edit`}
@@ -100,17 +105,17 @@ export function ProductsList({
         {products.map((product) => (
           <li
             key={product.id}
-            className="rounded-panel border border-cocoa-900/10 bg-white p-4"
+            className="rounded-[1.5rem] border border-cocoa-900/6 bg-white p-4 shadow-soft"
           >
             <div className="flex gap-3">
               <ProductThumb product={product} />
               <div className="min-w-0 flex-1">
-                <p className="font-medium text-cocoa-900">{product.name}</p>
-                <p className="text-xs text-cocoa-400">
+                <p className="font-semibold text-cocoa-900">{product.name}</p>
+                <p className="text-xs text-cocoa-500">
                   {categoryLabel(product.category, categories)}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                  <span className="font-medium text-cocoa-900">
+                  <span className="font-display font-bold text-brand-700">
                     {formatPrice(product.price)}
                   </span>
                   <span className="text-cocoa-500">
@@ -157,7 +162,7 @@ function ProductThumb({ product }: { product: Product }) {
   return (
     <div
       className={cn(
-        "relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-cocoa-900/10 bg-cream-100",
+        "relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-cocoa-900/8 bg-peach-100",
       )}
     >
       {product.image_url ? (
@@ -165,11 +170,11 @@ function ProductThumb({ product }: { product: Product }) {
           src={product.image_url}
           alt={product.name}
           fill
-          sizes="44px"
+          sizes="48px"
           className="object-cover"
         />
       ) : (
-        <span className="grid h-full w-full place-items-center text-cocoa-300">
+        <span className="grid h-full w-full place-items-center text-brand-700/45">
           <BowlIcon className="h-5 w-5" strokeWidth={1.4} />
         </span>
       )}

@@ -13,8 +13,8 @@ export function OrdersList({
 }) {
   if (orders.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-2 rounded-panel border border-cocoa-900/10 bg-white px-6 py-14 text-center">
-        <p className="font-display text-lg font-semibold text-cocoa-900">
+      <div className="flex flex-col items-center gap-2 rounded-[2rem] border border-dashed border-cocoa-900/12 bg-white px-6 py-14 text-center shadow-soft">
+        <p className="font-display text-xl font-semibold text-cocoa-900">
           {filtered ? "No orders with this status" : "No orders yet"}
         </p>
         <p className="text-sm text-cocoa-500">
@@ -27,16 +27,16 @@ export function OrdersList({
   }
 
   return (
-    <ul className="divide-y divide-cocoa-900/8 overflow-hidden rounded-panel border border-cocoa-900/10 bg-white">
+    <ul className="divide-y divide-cocoa-900/6 overflow-hidden rounded-[2rem] border border-cocoa-900/6 bg-white shadow-card">
       {orders.map((order) => (
         <li key={order.id}>
           <Link
             href={`/dashboard/orders/${encodeURIComponent(order.order_number)}`}
-            className="flex items-center justify-between gap-4 px-4 py-4 transition-colors hover:bg-cream-50"
+            className="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-peach-50/75"
           >
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-medium text-cocoa-900">
+                <span className="font-display font-semibold text-cocoa-900">
                   {order.order_number}
                 </span>
                 <OrderStatusBadge
@@ -44,7 +44,7 @@ export function OrdersList({
                   className="sm:hidden"
                 />
               </div>
-              <p className="mt-0.5 text-xs text-cocoa-400">
+              <p className="mt-0.5 text-xs text-cocoa-500">
                 {formatOrderDate(order.created_at)}
               </p>
               <p className="mt-1 truncate text-sm text-cocoa-700">
@@ -52,12 +52,12 @@ export function OrdersList({
               </p>
             </div>
 
-            <div className="flex shrink-0 flex-col items-end gap-1">
+            <div className="flex shrink-0 flex-col items-end gap-1.5">
               <OrderStatusBadge
                 status={order.status}
                 className="hidden sm:inline-flex"
               />
-              <span className="text-sm font-semibold text-cocoa-900">
+              <span className="font-display text-sm font-bold text-brand-700">
                 {formatPrice(order.total)}
               </span>
             </div>

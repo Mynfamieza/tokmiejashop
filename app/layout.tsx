@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { CartProvider } from "@/components/cart/cart-provider";
 import "./globals.css";
 
-const bodyFont = DM_Sans({
+const bodyFont = Plus_Jakarta_Sans({
   variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const displayFont = Fraunces({
-  variable: "--font-fraunces",
+const displayFont = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -53,7 +55,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#8a2420",
+  themeColor: "#5E0F1A",
   width: "device-width",
   initialScale: 1,
 };

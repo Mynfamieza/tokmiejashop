@@ -194,8 +194,8 @@ export function ProductForm({
 
   if (categories.length === 0) {
     return (
-      <div className="rounded-panel border border-cocoa-900/10 bg-white p-6">
-        <h2 className="font-display text-lg font-semibold text-cocoa-900">
+      <div className="rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card">
+        <h2 className="font-display text-xl font-semibold text-cocoa-900">
           Add a category first
         </h2>
         <p className="mt-2 text-sm text-cocoa-500">
@@ -212,7 +212,11 @@ export function ProductForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-col gap-6 rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card sm:p-8"
+    >
       <div className="flex flex-col gap-2">
         <Label htmlFor="product-name">
           Product name <span className="text-brand-700">*</span>
@@ -318,7 +322,7 @@ export function ProductForm({
           aria-describedby={
             fieldErrors.category ? "product-category-error" : undefined
           }
-          className="h-12 w-full rounded-xl border border-cocoa-900/15 bg-white px-4 text-base text-cocoa-900 shadow-sm transition focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/10 disabled:opacity-60"
+          className="h-12 w-full rounded-2xl border border-cocoa-900/12 bg-white px-4 text-base text-cocoa-900 shadow-sm transition focus:border-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-700/10 disabled:opacity-60"
         >
           <option value="">Choose a category…</option>
           {categories.map((item) => (
@@ -354,48 +358,54 @@ export function ProductForm({
         </FieldError>
       </div>
 
-      <div className="flex flex-col gap-6">
-        <h2 className="font-display text-lg font-semibold text-cocoa-900">
-          Product images
-        </h2>
-        <p className="-mt-3 text-xs text-cocoa-500">
-          Up to 3 photos: the main photo is used on product cards and link
-          previews.
-        </p>
-        {IMAGE_SLOTS.map((slot) => (
-          <ImageUploadField
-            key={slot.key}
-            label={slot.label}
-            currentUrl={removeImage[slot.key] ? "" : existingImageUrls[slot.key]}
-            disabled={submitting}
-            onFileSelected={(file) => handleFileSelected(slot.key, file)}
-            onRemove={() => handleRemoveImage(slot.key)}
-          />
-        ))}
+      <div className="flex flex-col gap-4 border-t border-cocoa-900/8 pt-6">
+        <div>
+          <h2 className="font-display text-xl font-semibold text-cocoa-900">
+            Product images
+          </h2>
+          <p className="mt-1 text-xs text-cocoa-500">
+            Up to 3 photos: the main photo is used on product cards and link
+            previews.
+          </p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {IMAGE_SLOTS.map((slot) => (
+            <ImageUploadField
+              key={slot.key}
+              label={slot.label}
+              currentUrl={
+                removeImage[slot.key] ? "" : existingImageUrls[slot.key]
+              }
+              disabled={submitting}
+              onFileSelected={(file) => handleFileSelected(slot.key, file)}
+              onRemove={() => handleRemoveImage(slot.key)}
+            />
+          ))}
+        </div>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-xl border border-cocoa-900/10 bg-cream-50 px-4 py-3">
-        <label className="flex items-center gap-3">
+      <div className="flex flex-col gap-3 rounded-2xl border border-cocoa-900/8 bg-peach-100/55 px-5 py-4">
+        <label className="flex cursor-pointer items-center gap-3">
           <input
             type="checkbox"
             checked={featured}
             onChange={(event) => setFeatured(event.target.checked)}
             disabled={submitting}
-            className="h-5 w-5 rounded border-cocoa-900/20 text-brand-700 focus:ring-brand-600/20"
+            className="h-5 w-5 rounded border-cocoa-900/20 accent-brand-700 focus:ring-brand-700/20"
           />
-          <span className="text-sm font-medium text-cocoa-800">
+          <span className="text-sm font-semibold text-cocoa-800">
             Featured on the homepage
           </span>
         </label>
-        <label className="flex items-center gap-3">
+        <label className="flex cursor-pointer items-center gap-3">
           <input
             type="checkbox"
             checked={active}
             onChange={(event) => setActive(event.target.checked)}
             disabled={submitting}
-            className="h-5 w-5 rounded border-cocoa-900/20 text-brand-700 focus:ring-brand-600/20"
+            className="h-5 w-5 rounded border-cocoa-900/20 accent-brand-700 focus:ring-brand-700/20"
           />
-          <span className="text-sm font-medium text-cocoa-800">
+          <span className="text-sm font-semibold text-cocoa-800">
             Active (visible on the storefront)
           </span>
         </label>
@@ -404,7 +414,7 @@ export function ProductForm({
       {message ? (
         <p
           role="alert"
-          className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
+          className="rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
         >
           {message}
         </p>

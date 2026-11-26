@@ -56,7 +56,11 @@ export function CategoryForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-col gap-6 rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card sm:p-8"
+    >
       <div className="flex flex-col gap-2">
         <Label htmlFor="category-name">
           Category name <span className="text-brand-700">*</span>
@@ -67,7 +71,9 @@ export function CategoryForm({
           onChange={(event) => setName(event.target.value)}
           disabled={submitting}
           aria-invalid={Boolean(fieldErrors.name)}
-          aria-describedby={fieldErrors.name ? "category-name-error" : undefined}
+          aria-describedby={
+            fieldErrors.name ? "category-name-error" : undefined
+          }
           placeholder="cth. Sambal"
         />
         <FieldError id="category-name-error">{fieldErrors.name}</FieldError>
@@ -90,22 +96,24 @@ export function CategoryForm({
           }
           placeholder="0"
         />
-        <FieldError id="category-sort-error">{fieldErrors.sortOrder}</FieldError>
-        <p className="text-xs text-cocoa-400">
+        <FieldError id="category-sort-error">
+          {fieldErrors.sortOrder}
+        </FieldError>
+        <p className="text-xs text-cocoa-500">
           Lower numbers appear first in the storefront category navigation.
         </p>
       </div>
 
-      <div className="rounded-xl border border-cocoa-900/10 bg-cream-50 px-4 py-3">
-        <label className="flex items-center gap-3">
+      <div className="rounded-2xl border border-cocoa-900/8 bg-peach-100/55 px-5 py-4">
+        <label className="flex cursor-pointer items-center gap-3">
           <input
             type="checkbox"
             checked={active}
             onChange={(event) => setActive(event.target.checked)}
             disabled={submitting}
-            className="h-5 w-5 rounded border-cocoa-900/20 text-brand-700 focus:ring-brand-600/20"
+            className="h-5 w-5 rounded border-cocoa-900/20 accent-brand-700 focus:ring-brand-700/20"
           />
-          <span className="text-sm font-medium text-cocoa-800">
+          <span className="text-sm font-semibold text-cocoa-800">
             Active (selectable on the storefront)
           </span>
         </label>
@@ -114,7 +122,7 @@ export function CategoryForm({
       {message ? (
         <p
           role="alert"
-          className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
+          className="rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
         >
           {message}
         </p>

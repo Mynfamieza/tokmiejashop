@@ -10,8 +10,8 @@ export function DashboardMessage({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-panel border border-cocoa-900/10 bg-white px-6 py-14 text-center">
-      <h2 className="font-display text-lg font-semibold text-cocoa-900">
+    <div className="flex flex-col items-center justify-center gap-3 rounded-[2rem] border border-cocoa-900/6 bg-white px-6 py-14 text-center shadow-card">
+      <h2 className="font-display text-xl font-semibold text-cocoa-900">
         {title}
       </h2>
       {description ? (

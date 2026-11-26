@@ -1,63 +1,69 @@
 @import "tailwindcss";
 
 /*
-  TokMieja Shop - design tokens
-  -----------------------------
-  Warm, appetising Malaysian F&B palette.
-  - brand  : deep maroon / red (primary)
-  - mango  : warm yellow / orange (accent)
-  - cream  : warm off-white (surfaces)
-  - cocoa  : dark brown / charcoal (text, borders)
+  TokMieja.com - "Bright, Soft & Playful Premium" Design Tokens
+  -------------------------------------------------------------
+  - cream  : Warm Cream / Alabaster (#FAF6F1) canvas + Blush Peach (#FBECE0) surfaces
+  - brand  : Deep Chili Maroon (#5E0F1A) primary CTAs & signature accents
+  - mango  : Warm Peach-Gold (#F4C892) playful accent pills & highlights
+  - cocoa  : Deep Charcoal (#231A18) & Muted Warm Grey (#6B5B55) typography
 */
 @theme {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, Cambria, serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 
-  --color-brand-50: #fbf2f1;
-  --color-brand-100: #f7ddda;
-  --color-brand-200: #efbab4;
-  --color-brand-300: #e3928a;
-  --color-brand-400: #d5685d;
-  --color-brand-500: #c2463b;
-  --color-brand-600: #a6342b;
-  --color-brand-700: #8a2420;
-  --color-brand-800: #6e1d1a;
-  --color-brand-900: #591715;
-  --color-brand-950: #350c0b;
+  --color-brand-50: #fcf2f3;
+  --color-brand-100: #f7dfe2;
+  --color-brand-200: #ecc0c6;
+  --color-brand-300: #dc949e;
+  --color-brand-400: #c36270;
+  --color-brand-500: #a13444;
+  --color-brand-600: #7c1927;
+  --color-brand-700: #5e0f1a;
+  --color-brand-800: #4a0b14;
+  --color-brand-900: #38070e;
+  --color-brand-950: #260409;
 
-  --color-mango-50: #fff8eb;
-  --color-mango-100: #fdebc7;
-  --color-mango-200: #fad78b;
-  --color-mango-300: #f7c254;
-  --color-mango-400: #f4ab25;
-  --color-mango-500: #e0920f;
-  --color-mango-600: #b9710a;
+  --color-mango-50: #fef8f0;
+  --color-mango-100: #fcecd7;
+  --color-mango-200: #f8dbb5;
+  --color-mango-300: #f4c892;
+  --color-mango-400: #eab472;
+  --color-mango-500: #d59142;
+  --color-mango-600: #a86c26;
 
-  --color-cream-50: #fffdf8;
-  --color-cream-100: #fdf7ec;
-  --color-cream-200: #f9eeda;
-  --color-cream-300: #f2e0c4;
+  --color-peach-50: #fdf4ec;
+  --color-peach-100: #fbece0;
+  --color-peach-200: #f5d9c4;
+
+  --color-cream-50: #faf6f1;
+  --color-cream-100: #fbece0;
+  --color-cream-200: #f4decb;
+  --color-cream-300: #e9cbb2;
 
   --color-cocoa-50: #faf6f3;
-  --color-cocoa-100: #f1e9e4;
-  --color-cocoa-200: #e2d4cc;
-  --color-cocoa-300: #c9b4a8;
-  --color-cocoa-400: #a98e80;
-  --color-cocoa-500: #8a6d5e;
-  --color-cocoa-600: #6e5548;
-  --color-cocoa-700: #574238;
-  --color-cocoa-800: #3e2f28;
-  --color-cocoa-900: #2a1f1a;
-  --color-cocoa-950: #1a1310;
+  --color-cocoa-100: #f2eae4;
+  --color-cocoa-200: #e3d6cd;
+  --color-cocoa-300: #cab7ac;
+  --color-cocoa-400: #917e77;
+  --color-cocoa-500: #6b5b55;
+  --color-cocoa-600: #594a44;
+  --color-cocoa-700: #433632;
+  --color-cocoa-800: #312623;
+  --color-cocoa-900: #231a18;
+  --color-cocoa-950: #16100f;
 
-  --radius-card: 1.25rem;
-  --radius-panel: 1.75rem;
+  --radius-card: 1.5rem;
+  --radius-panel: 2rem;
 
-  --shadow-soft: 0 1px 2px rgba(42, 31, 26, 0.04),
-    0 12px 28px -20px rgba(42, 31, 26, 0.28);
-  --shadow-card: 0 1px 0 rgba(42, 31, 26, 0.03),
-    0 20px 44px -30px rgba(42, 31, 26, 0.45);
-  --shadow-button: 0 8px 18px -10px rgba(138, 36, 32, 0.5);
+  --shadow-soft: 0 2px 10px -2px rgba(35, 26, 24, 0.04),
+    0 18px 36px -22px rgba(94, 15, 26, 0.14);
+  --shadow-card: 0 2px 14px -2px rgba(35, 26, 24, 0.05),
+    0 26px 52px -28px rgba(94, 15, 26, 0.18);
+  --shadow-float: 0 24px 48px -18px rgba(94, 15, 26, 0.22),
+    0 10px 22px -12px rgba(35, 26, 24, 0.14);
+  --shadow-button: 0 10px 24px -10px rgba(94, 15, 26, 0.48);
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -81,17 +87,69 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
-    background-color: var(--color-mango-200);
+    background-color: var(--color-mango-300);
     color: var(--color-cocoa-900);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
+    outline: 2px solid var(--color-brand-700);
     outline-offset: 2px;
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes float-shadow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(0.92);
+    opacity: 0.24;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -99,7 +157,7 @@
   .container-page {
     width: 100%;
     margin-inline: auto;
-    max-width: 72rem;
+    max-width: 74rem;
     padding-inline: 1rem;
   }
 
@@ -117,5 +175,37 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  .animate-float-gentle {
+    animation: float-gentle 4.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-float-shadow {
+    animation: float-shadow 4.5s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 200ms ease-out both;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float-gentle,
+    .animate-float-shadow,
+    .animate-slide-in-right,
+    .animate-fade-in,
+    .animate-slide-up {
+      animation: none;
+    }
   }
 }

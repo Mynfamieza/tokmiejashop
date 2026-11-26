@@ -67,8 +67,8 @@ export function CourierControl({
   }
 
   return (
-    <section className="rounded-panel border border-cocoa-900/10 bg-white p-5 sm:p-6">
-      <h2 className="font-display text-lg font-semibold text-cocoa-900">
+    <section className="rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card">
+      <h2 className="font-display text-xl font-semibold text-cocoa-900">
         Courier &amp; tracking
       </h2>
       <p className="mt-1 text-xs text-cocoa-500">
@@ -111,7 +111,7 @@ export function CourierControl({
         <p
           role={feedback.kind === "error" ? "alert" : "status"}
           className={cn(
-            "mt-3 text-sm font-medium",
+            "mt-3 text-sm font-semibold",
             feedback.kind === "error" ? "text-brand-700" : "text-emerald-700",
           )}
         >

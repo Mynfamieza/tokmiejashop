@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LeafSprigAccent } from "@/components/botanical-accents";
 import { CategoryNav } from "@/components/category-nav";
 import { DataError } from "@/components/data-error";
 import { EmptyState } from "@/components/empty-state";
@@ -8,6 +9,7 @@ import { ProductCard } from "@/components/product-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getActiveCategories, getActiveProducts } from "@/lib/catalog";
+import { FREE_DELIVERY_MIN_QUANTITY } from "@/lib/delivery";
 import {
   getStorefrontCategoriesWithProducts,
   getStorefrontProducts,
@@ -61,19 +63,28 @@ export default async function ProductsPage({
     <div className="flex min-h-full flex-col">
       <SiteHeader />
 
-      <main className="container-page flex-1 py-10 sm:py-14">
-        <header className="flex flex-col gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-700">
-            TokMieja Shop
-          </p>
-          <h1 className="font-display text-2xl font-semibold text-cocoa-900 sm:text-3xl">
-            {selectedLabel ?? "All products"}
-          </h1>
-          <p className="text-cocoa-500">
-            {visibleProducts.length}{" "}
-            {visibleProducts.length === 1 ? "product" : "products"}
-            {selectedLabel ? ` in ${selectedLabel}` : ""}
-          </p>
+      <main className="container-page flex-1 py-6 sm:py-10">
+        <header className="relative overflow-hidden rounded-[2rem] border border-cocoa-900/6 bg-peach-100 px-6 py-7 shadow-soft sm:px-9 sm:py-9">
+          <LeafSprigAccent className="pointer-events-none absolute -bottom-10 -right-6 h-44 w-44 text-brand-700 opacity-[0.09]" />
+          <div className="relative flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-1.5">
+              <p className="inline-flex w-fit items-center rounded-full bg-mango-300 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-cocoa-900">
+                TokMieja Shop
+              </p>
+              <h1 className="mt-1 font-display text-3xl font-semibold text-cocoa-900 sm:text-4xl">
+                {selectedLabel ?? "All products"}
+              </h1>
+              <p className="text-sm text-cocoa-600">
+                {visibleProducts.length}{" "}
+                {visibleProducts.length === 1 ? "product" : "products"}
+                {selectedLabel ? ` in ${selectedLabel}` : " ready to order"}
+              </p>
+            </div>
+
+            <span className="inline-flex w-fit items-center rounded-full bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-brand-700 ring-1 ring-inset ring-cocoa-900/6">
+              Free delivery for {FREE_DELIVERY_MIN_QUANTITY}+ jars
+            </span>
+          </div>
         </header>
 
         {usingPreview || error ? (
@@ -87,9 +98,9 @@ export default async function ProductsPage({
           <CategoryNav categories={categories} active={selected} />
         </div>
 
-        <div className="mt-8">
+        <div className="mt-7">
           {visibleProducts.length ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
               {visibleProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -110,7 +121,7 @@ export default async function ProductsPage({
                 selected ? (
                   <Link
                     href="/products"
-                    className="text-sm font-medium text-brand-700 hover:underline"
+                    className="mt-1 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-button transition hover:bg-brand-800"
                   >
                     View all products
                   </Link>

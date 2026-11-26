@@ -15,17 +15,17 @@ export function PaymentMethodSelect({
   disabled?: boolean;
 }) {
   return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className="text-sm font-semibold text-cocoa-800">
+    <fieldset className="flex flex-col gap-3.5">
+      <legend className="font-display text-xl font-semibold text-cocoa-900">
         Payment method
       </legend>
 
       <label
         className={cn(
-          "flex items-start gap-3 rounded-xl border px-4 py-3 transition",
+          "flex items-start gap-3.5 rounded-2xl border p-4 transition-all",
           value === "pay_now"
-            ? "border-brand-700 bg-brand-50"
-            : "border-cocoa-900/15 bg-white hover:border-cocoa-900/25",
+            ? "border-brand-700 bg-peach-100/80 shadow-[0_6px_18px_-10px_rgba(94,15,26,0.28)]"
+            : "border-cocoa-900/10 bg-cream-50/60 hover:border-brand-700/30 hover:bg-white",
           disabled ? "cursor-not-allowed opacity-70" : "cursor-pointer",
         )}
       >
@@ -36,13 +36,13 @@ export function PaymentMethodSelect({
           checked={value === "pay_now"}
           onChange={() => onChange("pay_now")}
           disabled={disabled}
-          className="mt-0.5 h-4 w-4 text-brand-700 focus:ring-brand-600/20"
+          className="mt-1 h-4 w-4 accent-brand-700 focus:ring-brand-700/20"
         />
         <span>
-          <span className="block text-sm font-medium text-cocoa-900">
+          <span className="block text-sm font-bold text-cocoa-900">
             {PAYMENT_METHOD_LABELS.pay_now}
           </span>
-          <span className="block text-xs text-cocoa-400">
+          <span className="mt-0.5 block text-xs leading-relaxed text-cocoa-500">
             DuitNow QR akan dipaparkan selepas pesanan disahkan. Masukkan
             jumlah tepat dalam aplikasi bank; bayaran disemak secara manual.
           </span>
@@ -51,12 +51,12 @@ export function PaymentMethodSelect({
 
       <label
         className={cn(
-          "flex items-start gap-3 rounded-xl border px-4 py-3 transition",
+          "flex items-start gap-3.5 rounded-2xl border p-4 transition-all",
           !codAvailable
-            ? "cursor-not-allowed border-cocoa-900/10 bg-cream-50 opacity-70"
+            ? "cursor-not-allowed border-cocoa-900/8 bg-cream-50 opacity-65"
             : value === "cod"
-              ? "cursor-pointer border-brand-700 bg-brand-50"
-              : "cursor-pointer border-cocoa-900/15 bg-white hover:border-cocoa-900/25",
+              ? "cursor-pointer border-brand-700 bg-peach-100/80 shadow-[0_6px_18px_-10px_rgba(94,15,26,0.28)]"
+              : "cursor-pointer border-cocoa-900/10 bg-cream-50/60 hover:border-brand-700/30 hover:bg-white",
         )}
       >
         <input
@@ -66,13 +66,13 @@ export function PaymentMethodSelect({
           checked={value === "cod"}
           onChange={() => onChange("cod")}
           disabled={disabled || !codAvailable}
-          className="mt-0.5 h-4 w-4 text-brand-700 focus:ring-brand-600/20"
+          className="mt-1 h-4 w-4 accent-brand-700 focus:ring-brand-700/20"
         />
         <span>
-          <span className="block text-sm font-medium text-cocoa-900">
+          <span className="block text-sm font-bold text-cocoa-900">
             {PAYMENT_METHOD_LABELS.cod}
           </span>
-          <span className="block text-xs text-cocoa-400">
+          <span className="mt-0.5 block text-xs leading-relaxed text-cocoa-500">
             {codAvailable
               ? "Pay when your order is handed over."
               : "Available for Kulim addresses only."}

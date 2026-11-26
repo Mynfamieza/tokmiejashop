@@ -22,16 +22,16 @@ export default function PrivacyPage() {
     <div className="flex min-h-full flex-col">
       <SiteHeader />
 
-      <main className="container-page flex-1 py-12 sm:py-16">
-        <article className="mx-auto flex max-w-2xl flex-col gap-9">
-          <header className="flex flex-col gap-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-700">
+      <main className="container-page flex-1 py-8 sm:py-12">
+        <article className="mx-auto flex max-w-2xl flex-col gap-6 rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card sm:p-10">
+          <header className="flex flex-col gap-2 border-b border-cocoa-900/8 pb-6">
+            <p className="inline-flex w-fit rounded-full bg-mango-300 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-cocoa-900">
               TokMieja Shop
             </p>
-            <h1 className="font-display text-3xl font-semibold text-cocoa-900">
+            <h1 className="mt-1 font-display text-3xl font-semibold text-cocoa-900">
               Privacy Notice
             </h1>
-            <p className="text-cocoa-600">
+            <p className="text-sm text-cocoa-600 sm:text-base">
               This notice explains how TokMieja handles the personal information
               you share when you shop with us.
             </p>
@@ -105,7 +105,7 @@ export default function PrivacyPage() {
               order. You can also review your order details on the{" "}
               <Link
                 href="/track-order"
-                className="font-medium text-brand-700 transition-colors hover:text-brand-800"
+                className="font-semibold text-brand-700 transition-colors hover:text-brand-800 hover:underline"
               >
                 order tracking
               </Link>{" "}
@@ -126,11 +126,11 @@ export default function PrivacyPage() {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-2.5">
       <h2 className="font-display text-xl font-semibold text-cocoa-900">
         {title}
       </h2>
-      <div className="flex flex-col gap-3 leading-relaxed text-cocoa-700">
+      <div className="flex flex-col gap-3 text-sm leading-relaxed text-cocoa-700 sm:text-base">
         {children}
       </div>
     </section>

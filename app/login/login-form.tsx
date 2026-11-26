@@ -87,7 +87,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-5 rounded-card border border-cocoa-900/10 bg-white p-6 shadow-soft sm:p-8"
+      className="flex flex-col gap-5 rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card sm:p-8"
     >
       <div className="flex flex-col gap-2">
         <Label htmlFor="email">Emel</Label>
@@ -127,7 +127,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
             aria-label={
               showPassword ? "Sembunyikan kata laluan" : "Tunjukkan kata laluan"
             }
-            className="absolute inset-y-0 right-0 grid w-12 place-items-center text-cocoa-500 transition hover:text-cocoa-800"
+            className="absolute inset-y-0 right-0 grid w-12 place-items-center text-cocoa-500 transition hover:text-brand-700"
           >
             {showPassword ? (
               <EyeOffIcon className="h-5 w-5" />
@@ -142,7 +142,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
       {status === "error" && message ? (
         <p
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
+          className="flex items-start gap-2 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm font-medium text-brand-800"
         >
           <AlertIcon className="mt-0.5 h-4 w-4 shrink-0" />
           {message}
@@ -152,7 +152,7 @@ export function LoginForm({ configured }: { configured: boolean }) {
       {status === "success" && message ? (
         <p
           role="status"
-          className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700"
+          className="flex items-start gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700"
         >
           <CheckIcon className="mt-0.5 h-4 w-4 shrink-0" />
           {message}
