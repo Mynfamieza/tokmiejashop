@@ -50,7 +50,7 @@ export function ProductDetail({
           watermark={label}
         />
 
-        <div className="flex flex-col gap-5 rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card sm:p-8">
+        <div className="relative z-10 flex flex-col gap-5 rounded-[2rem] border border-cocoa-900/6 bg-white p-6 shadow-card sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="brand">{label}</Badge>
             {product.featured ? (

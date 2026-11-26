@@ -22,18 +22,23 @@ export function clampQuantity(value: number, max = MAX_QUANTITY): number {
   return Math.max(1, Math.min(Math.floor(value), safeMax));
 }
 
+function parseStock(value: unknown): number {
+  const parsed = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(parsed) ? Math.floor(parsed) : 0;
+}
+
 export function maxQuantityFor(
   product: Pick<Product, "stock_quantity">,
 ): number {
-  const stock = product.stock_quantity;
-  if (typeof stock === "number" && stock > 0) {
+  const stock = parseStock(product.stock_quantity);
+  if (stock > 0) {
     return Math.min(stock, MAX_QUANTITY);
   }
   return MAX_QUANTITY;
 }
 
 export function isInStock(product: Pick<Product, "stock_quantity">): boolean {
-  return typeof product.stock_quantity === "number" && product.stock_quantity > 0;
+  return parseStock(product.stock_quantity) > 0;
 }
 
 export function productToCartItem(

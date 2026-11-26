@@ -126,7 +126,7 @@ function FeatureCard({
       </Link>
 
       {/* Editorial details & interactive pack selector */}
-      <div className="flex flex-col justify-center gap-4 p-6 sm:p-9 lg:p-11">
+      <div className="relative z-10 flex flex-col justify-center gap-4 bg-white p-6 sm:p-9 lg:p-11">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="brand">{label}</Badge>
           <Badge variant="neutral">Small-batch crunch</Badge>
